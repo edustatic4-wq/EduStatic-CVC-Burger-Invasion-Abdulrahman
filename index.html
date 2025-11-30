@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aboodi's Burgers - CVC Word Adventure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="logo-overlay">
+            <img src="https://play.rosebud.ai/assets/EduStatic_Logo.png?2koh" alt="EduStatic" class="edustatic-logo">
+        </div>
+        <div id="ui">
+            <div class="player-name-display" id="player-name-display">
+                <span class="player-greeting">👋 Hi, <span id="player-name-text">Player</span>!</span>
+            </div>
+            <div class="score-info">
+                <div class="stat-item">
+                    <span class="stat-label">SCORE</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">LEVEL</span>
+                    <span class="stat-value" id="level">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">LIVES</span>
+                    <span class="stat-value" id="lives">3</span>
+                </div>
+            </div>
+            <div class="progress-info">
+                <div class="progress-label">
+                    <span id="progress-text">Burgers: 0/15</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+            </div>
+            <div class="stat-item" id="combo-container" style="display: none;">
+                <span class="stat-label">COMBO</span>
+                <span class="stat-value" id="combo">0</span>
+            </div>
+        </div>
+        
+        <!-- Power-up indicator -->
+        <div id="powerup-indicator" class="powerup-indicator" style="display: none;">
+            <div class="powerup-icon" id="powerup-icon">⚡</div>
+            <div class="powerup-text" id="powerup-text">POWER-UP</div>
+            <div class="powerup-timer-bar">
+                <div class="powerup-timer-fill" id="powerup-timer-fill"></div>
+            </div>
+        </div>
+        
+        <!-- Music Toggle Button -->
+        <button id="music-toggle-btn" class="music-toggle-btn" title="Toggle Music">
+            🎵
+        </button>
+        
+        <!-- Sound Controls Panel -->
+        <div id="sound-controls-panel" class="sound-controls-panel">
+            <button id="sound-controls-toggle" class="sound-controls-toggle" title="Sound Settings">
+                🔊
+            </button>
+            <div id="sound-controls-content" class="sound-controls-content hidden">
+                <div class="volume-control">
+                    <label class="volume-label">
+                        <span class="volume-icon">🔊</span>
+                        <span class="volume-text">Sound Effects</span>
+                    </label>
+                    <input type="range" id="sfx-volume-slider" class="volume-slider" min="0" max="100" value="100">
+                    <span id="sfx-volume-value" class="volume-value">100%</span>
+                </div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- Welcome Screen (Page 1) -->
+        <div id="welcome-screen">
+            <div class="welcome-container">
+                <h1 class="game-title">🍔 CVC Burger Bot Invasion 🍔</h1>
+                <p class="game-subtitle">Learn CVC Words Through Fun Gameplay!</p>
+                <button id="play-button" class="play-btn">
+                    <span class="btn-text">PLAY GAME</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Setup Screen (Page 2) -->
+        <div id="setup-screen" class="hidden">
+            <div class="setup-container">
+                <h2 class="setup-title">Let's Get Started!</h2>
+                
+                <!-- Player Name Input -->
+                <div class="name-input-container">
+                    <label for="player-name-input" class="input-label">What's your name?</label>
+                    <input 
+                        type="text" 
+                        id="player-name-input" 
+                        class="player-name-input" 
+                        placeholder="Enter your name here..."
+                        maxlength="20"
+                    >
+                    <p class="input-hint">Press Enter to continue ⏎</p>
+                </div>
+                
+                <!-- Difficulty Selection -->
+                <div id="difficulty-section" class="difficulty-section hidden">
+                    <h2 class="difficulty-title">Choose Your Difficulty</h2>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn easy-btn" data-difficulty="easy">
+                            <span class="difficulty-icon">😊</span>
+                            <span class="difficulty-name">EASY</span>
+                            <span class="difficulty-desc">Ages 4-5</span>
+                        </button>
+                        <button class="difficulty-btn medium-btn" data-difficulty="medium">
+                            <span class="difficulty-icon">😎</span>
+                            <span class="difficulty-name">MEDIUM</span>
+                            <span class="difficulty-desc">Ages 6-7</span>
+                        </button>
+                        <button class="difficulty-btn hard-btn" data-difficulty="hard">
+                            <span class="difficulty-icon">🔥</span>
+                            <span class="difficulty-name">HARD</span>
+                            <span class="difficulty-desc">Ages 8+</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Bottom Buttons -->
+                <div class="setup-bottom-buttons">
+                    <button id="view-progress-setup-btn" class="progress-menu-btn">
+                        📊 View My Progress
+                    </button>
+                    <button id="parent-guide-btn" class="parent-guide-btn">
+                        👨‍👩‍👧‍👦 Parent Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
